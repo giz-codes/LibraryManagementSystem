@@ -1,0 +1,27 @@
+﻿using Library.Business.Abstract;
+using Library.Core.Entities;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Library.API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class BooksController : ControllerBase
+{
+    private readonly IBookService _bookService;
+
+    public BooksController(IBookService bookService)
+    {
+        _bookService = bookService;
+    }
+
+    [HttpGet]
+    public IActionResult GetAll() => Ok(_bookService.GetAll());
+
+    [HttpPost]
+    public IActionResult Add(Book book)
+    {
+        _bookService.Add(book);
+        return Ok("Kitap başarıyla eklendi.");
+    }
+}
